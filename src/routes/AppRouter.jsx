@@ -4,11 +4,14 @@ import AuthLayout from '../layouts/AuthLayout'
 import UserLayout from '../layouts/UserLayout'
 import ProtectedRoute from './ProtectedRoute'
 import DashboardPage from '../pages/admin/DashboardPage'
+import UsersPage from '../pages/admin/UsersPage'
 import LoginPage from '../pages/auth/01_LoginPage'
+import LogoutPage from '../pages/auth/LogoutPage'
 import RegisterPage from '../pages/auth/02_RegisterPage'
 import HomePage from '../pages/user/HomePage'
 import CategoryPage from '../pages/user/CategoryPage'
 import ProductDetailPage from '../pages/user/ProductDetailPage'
+import UserProfilePage from '../pages/user/UserProfilePage'
 
 const router = createBrowserRouter([
   {
@@ -18,6 +21,7 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'category', element: <CategoryPage /> },
       { path: 'product/:id', element: <ProductDetailPage /> },
+      { path: 'profile', element: <UserProfilePage /> },
     ],
   },
   {
@@ -31,13 +35,21 @@ const router = createBrowserRouter([
     children: [{ index: true, element: <RegisterPage /> }],
   },
   {
+    path: '/logout',
+    element: <AuthLayout />,
+    children: [{ index: true, element: <LogoutPage /> }],
+  },
+  {
     path: '/admin',
     element: (
       <ProtectedRoute allowedRoles={['admin']}>
         <AdminLayout />
       </ProtectedRoute>
     ),
-    children: [{ index: true, element: <DashboardPage /> }],
+    children: [
+      { index: true, element: <DashboardPage /> },
+      { path: 'users', element: <UsersPage /> },
+    ],
   },
   { path: '*', element: <Navigate to='/' replace /> },
 ])
